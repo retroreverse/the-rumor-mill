@@ -1,0 +1,4 @@
+; SPERM.DEF - the released DLL carries the teleconference's name
+LIBRARY GALETL
+PROTMODE
+DESCRIPTION 'Entertainment TLC - Copyright 1992-1994 Galacticomm, Inc.'

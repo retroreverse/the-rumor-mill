@@ -1,0 +1,282 @@
+LEVEL3 {}
+
+  You may register The Rumor Mill by sending a check or money
+  order for $30, Along with your Major BBS REgistration #, and
+  a phone number where you may be reached.
+
+                to:  Starphire Technologies Group
+                     P.O. Box 12215
+                     Clearwater, Fl. 34616
+  
+  Or by calling (813)573-3996 with your Visa or Mastercard #
+
+  In return you will receive a registration number good
+  for your copy of the majorbbs, removing any limitations
+  imposed in the demonstration mode.
+
+REGNUM {} S 8 Registration Number
+
+  Distribution of The Rumor Mill key is controlled by
+  this option.  The key may be distributed by default to:
+  "SYSOP","SUPER","NORMAL", or "DEMO" users.  Using a
+  lower level, includes everyone at that level or above.
+
+RMKEY {DEMO} S 15 Key required to use The Rumor Mill.
+
+ Maximum number of days to keep rumors in the database.
+ The larger the number, the longer the database file
+ will be, and the longer searches will take.  Rumors
+ older than this number of days will be deleted at
+ cleanup.
+
+MAXDAYS {Number of days to keep Rumors in DB: 90} N 1 256
+
+ Warning!!! DO NOT CHANGE! Unless You are Absolutley Sure of What you
+ are doing! This Name is the name of the Entertainment Teleconference
+ listed in the associated MDF file.  This is how the Teleconference
+ moduleis are located!  This name is not necessarily the name you
+ chose as a description in the Menu.
+
+TELCON {Teleconference} S 15 Name of Entertainment Teleconference in MDF
+
+LEVEL4 {}
+
+  This is the command users will use to look up who
+  said what about who, in the rumor mill!
+
+BUSTWRD {Bust} S 15 Word used to look in database
+
+
+LEVEL6 {}
+
+
+CLSCN {[0m[2J  } T Clear Screen.
+
+
+LOOKWCH {[0m
+Starphire Technologies Group Presents: The Rumor Mill!
+
+[1;35mSelect one of the options below:
+
+  [34m1) [36mLook up by Userid.
+  [34m2) [36mLook up by Rumor Command.
+  [34m3) [36mLook up all Rumors.
+  [34m4) [36mHelp on Rumor Commands.
+  [34mX) [36mExit to main menu.
+
+[33mYour selection:  } T Rumor Mill Menu.
+
+
+ENTID {[0m
+[1;35mPlease Enter the Userid you wish to lookup:
+
+[33mUserid: [32m } T Prompt for userid.
+
+
+ENTCMD {[0m
+[1;35mPlease Enter the Rumor Command you wish to look up:
+
+[33mRumor Command: [32m } T Prompt for NEW Exit Message.
+
+
+NUMDAYS {[0m
+[1;35mEnter the number of days back you wish to search:
+
+[33mNumber of days:  } T Prompt for # of Days
+
+HELPRM {[0;1;36m
+Rumor commands are available to you in Teleconference.
+Usage is simple, just type "<Rumor Command> <Text of message>"
+Heres an Example:
+
+  You type            "Rumor The world is really Flat".
+  Everyone else sees: "From The Rumor Mill: The world is really Flat."
+
+The following is a list of commands available to you,
+and what they show to other users:
+
+} T List Rumor Commands, and Help.
+
+NOUSE{
+Sorry, you do not have access to this utility!
+} T Rebuke for no access!
+
+LOKUSR {[0;1;36m***
+Looking up commands by %s for the past %d days.
+} T Looking up user Message.
+
+
+LOKCOM {[0;1;36m***
+Looking up occurences of the %s command for the past %d days.
+} T Looking up commands Message.
+
+
+LOKALL {[0;1;36m***
+Looking up all commands for the past %d days.
+} T Looking up all Message.
+
+UINDB {[0;1;36m***
+%s is in the Database.
+} T Found in Database.
+
+
+NORECF {[0;1;31m***
+No Record Found.
+} T No record found.
+
+NOTINDB {[0;1;31m***
+Sorry %s does not currently exist in the Database.
+} T record not in Database
+
+
+ENDOFR {[0;1;32m***
+End of Records.
+} T Reached end of data base.
+
+
+SHWDTH {%s(%s %5.5s %5.5s):%s
+} T Header for showdata
+
+/* Do not move these from the end */
+
+RUMOR1 {Grape} S 29 Text to activate Rumor #1
+
+  Key required to use this rumor goes here.
+
+RMKEY1 {DEMO} S 29 Key to use Rumor
+
+  Insert the text here that a user sees when he types the word
+  alone.
+
+RM1BAD {[0;1;35m***
+Your feet are turning purple!
+} T Text user sees when typed alone
+
+  Insert the text here that other users see when he types the
+  word alone.
+
+RM1OBAD {[0;1;35m***
+%s is crushing grapes!
+} T Text others see when typed alone
+
+  What others see as a lead in to this rumor.
+
+RM1GOOD {[0;1;35m***
+From the Grapevine:} T Text others see when typed alone
+
+  Insert the text here that will activate rumor #2.
+
+RUMOR2 {Hdln} S 29 Text to activate Rumor #2
+
+  Key required to use this rumor goes here.
+
+RMKEY2 {DEMO} S 29 Key to use Rumor
+
+  Insert the text here that a user sees when he types the word
+  alone.
+
+RM2BAD {[0;1m***
+Don't you read the news?
+} T Text user sees when typed alone
+
+  Insert the text here that other users see when he types the
+  word alone.
+
+RM2OBAD {[0;1m***
+%s is trying to make the headlines!
+} T Text others see when typed alone
+
+  What others see as a lead in to this rumor.
+
+RM2GOOD {[0;1m***
+HEADLINE:} T Text others see when typed alone
+
+  Insert the text here that will activate rumor #3.
+
+RUMOR3 {Pnut} S 29 Text to activate Rumor #3
+
+  Key required to use this rumor goes here.
+
+RMKEY3 {DEMO} S 29 Key to use Rumor
+
+  Insert the text here that a user sees when he types the word
+  alone.
+
+RM3BAD {[0;33m***
+Try the salted ones!
+} T Text user sees when typed alone
+
+  Insert the text here that other users see when he types the
+  word alone.
+
+RM3OBAD {[0;33m***
+%s is acting like Charlie Brown!
+} T Text others see when typed alone
+
+  What others see as a lead in to this rumor.
+
+RM3GOOD {[0;33m***
+From the Peanut Gallery:} T Text others see when typed alone
+
+  Insert the text here that will activate rumor #4.
+
+RUMOR4 {Rumor} S 29 Text to activate Rumor #4
+
+  Key required to use this rumor goes here.
+
+RMKEY4 {DEMO} S 29 Key to use Rumor
+
+  Insert the text here that a user sees when he types the word
+  alone.
+
+RM4BAD {[0;1;33m***
+Noone cares!
+} T Text user sees when typed alone
+
+  Insert the text here that other users see when he types the
+  word alone.
+
+RM4OBAD {[0;1;33m***
+%s is spreading false rumors!
+} T Text others see when typed alone
+
+  What others see as a lead in to this rumor.
+
+RM4GOOD {[0;1;33m***
+From the Rumor Mill:} T Text others see when typed alone
+
+--------------------------------------------------------
+
+/*- Duplicate this section to add Rumor -*/
+
+RUMOR5 {Pgirl} S 29 Text to activate Rumor
+
+
+RMKEY5 {DEMO} S 29 Key to use Rumor
+
+
+RM5BAD {[0;1;31m***
+She's such a slut!
+} T Text user sees when typed alone
+
+
+RM5OBAD {[0;1;31m***
+%s is teasing Playgirl again!
+} T Text others see when typed alone
+
+
+RM5GOOD {[0;1;31m***
+From Playgirl:} T Text others see when typed alone
+
+/*- End of Added Rumor Duplication -*/
+
+-------------------------------------------
+
+
+/* This must ALWAYS me the last message */
+/* in the Message base, and should not  */
+/* be changed or removed!  It should    */
+/* read "Last Rumor".                   */
+
+MAXRUM {Last Rumor} S 10 Last Message Pointer, do not change or remove.
+
