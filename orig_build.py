@@ -16,8 +16,8 @@ HERE = Path(__file__).resolve().parent
 SDKIRQ = '--sdk-irq' in sys.argv[1:]
 SRC, REF = HERE / 'SRC', HERE / 'ref'
 OBJ, DLL = (HERE / 'obj-sdk', HERE / 'SPERMSDK.DLL') if SDKIRQ else (HERE / 'obj', HERE / 'SPERM.DLL')
-KITS = Path.home().joinpath('agent/dedos') / 'research/mbbs-62-td/toolchain'
-ENTPACK = Path.home().joinpath('agent/dedos') / 'research/entpack-620/ref/s622/INSTALLC'
+KITS = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/mbbs-62-td/toolchain'
+ENTPACK = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/entpack-620/ref/s622/INSTALLC'
 MOUNTS = {
     'b': KITS / 'BC31',     # Borland C++ 3.1: BCC, TASM, TLINK 5.1
     'p': KITS / 'RUN286',   # Phar Lap 286|DOS-Extender SDK

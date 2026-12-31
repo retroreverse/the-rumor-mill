@@ -1,10 +1,11 @@
 """Annotated listing of a segment: objdump with import names and string/data references resolved."""
+import os
 import re,subprocess,sys,tempfile
 from pathlib import Path
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import nedump
-KIT=Path.home().joinpath('agent/dedos/research/mbbs-62-td/toolchain')
+KIT=Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/mbbs-62-td/toolchain'
 def implib(p):
     """Ordinal -> name from an import library's IMPDEF records."""
     d=Path(p).read_bytes(); r={}
