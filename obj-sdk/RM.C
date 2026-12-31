@@ -121,7 +121,6 @@ int rumsel;                        /* selector of the per-channel records  */
 
 /*
  * Initialize the module.
- * Original address: 0001:01A8.
  */
 void EXPORT
 init__rm(void)
@@ -160,7 +159,6 @@ init__rm(void)
  * Handle a line of input from a user in the module.
  * Dispatch on the user's substate; return 0 to leave the module.
  * The listing states show one record, then inject a status to come back.
- * Original address: 0001:0327.
  */
 int
 rumstt(void)
@@ -464,7 +462,6 @@ rumstt(void)
  * Look up the first word of the input among the rumor commands.
  * Return the first message number of the rumor, or 0 if there is none or
  * the user lacks its key.
- * Original address: 0001:0E55.
  */
 int
 rumcmd(void)
@@ -483,7 +480,6 @@ rumcmd(void)
 /*
  * Global command handler: spread a rumor in the user's teleconference
  * channel and record it.  Return 1 if the input was a rumor command.
- * Original address: 0001:0EC9.
  */
 int
 rumglo(void)
@@ -558,7 +554,6 @@ rumglo(void)
 
 /*
  * Return a channel's record: its search, or the rumor it is spreading.
- * Original address: 0001:1357.
  */
 struct rumor *
 rumoff(int unum)
@@ -569,7 +564,6 @@ rumoff(int unum)
 /*
  * Tell the user whether the database has the user-id or command searched
  * for.  Return 1 if it does; else back to the menu and 0.
- * Original address: 0001:1371.
  */
 int
 haverec(int keynum)
@@ -585,7 +579,6 @@ haverec(int keynum)
 
 /*
  * Show the current record.
- * Original address: 0001:13EC.
  */
 void
 shwrum(void)
@@ -596,7 +589,6 @@ shwrum(void)
 
 /*
  * Read the number of days to search back, at least 1.
- * Original address: 0001:1461.
  */
 void
 getdays(void)
@@ -612,7 +604,6 @@ getdays(void)
 
 /*
  * Report the activation status to the audit trail.
- * Original address: 0001:14F2.
  */
 void
 shwreg(void)
@@ -637,7 +628,6 @@ shwreg(void)
 
 /*
  * Delete the rumors of a deleted account.
- * Original address: 0001:15B0.
  */
 void
 rumdla(char *userid)
@@ -651,7 +641,6 @@ rumdla(char *userid)
 
 /*
  * Close the files at shutdown.
- * Original address: 0001:15F2.
  */
 void
 rumfin(void)
@@ -666,7 +655,6 @@ rumfin(void)
 
 /*
  * Nightly cleanup: delete the rumors older than MAXDAYS.
- * Original address: 0001:1644.
  */
 void
 rummcu(void)

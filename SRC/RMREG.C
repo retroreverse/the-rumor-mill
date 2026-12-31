@@ -121,7 +121,6 @@ void realint(int inum,REGS16 *regs);
  * Open the module's data file and find out the activation status.
  * The status goes to *reginfo; the test-drive record is created or updated
  * if the module is not registered.
- * Original address: 0002:0000.
  */
 BTVFILE *
 opnreg(
@@ -228,7 +227,6 @@ int mixed)                         /* mix the product number into the code?*/
 
 /*
  * Copy the owner name to real-mode memory; return its segment.
- * Original address: 0002:05D9.
  */
 int
 setown(void)
@@ -243,7 +241,6 @@ setown(void)
 /*
  * Compute this system's activation code, from the registration number of
  * the GSBL, and compare it with the configured one.
- * Original address: 0002:0615.
  */
 int
 chkcode(
@@ -284,7 +281,6 @@ char *prodno)                      /* product number, as text              */
 
 /*
  * Open a Btrieve file: opnbtv() of PLBTVSTF.C, without its setbtv().
- * Original address: 0002:0758.
  */
 struct btvblk *
 opnfil(
@@ -315,7 +311,6 @@ int maxlen)                        /* maximum length of recs in file       */
 
 /*
  * Stop the system with a Btrieve error.
- * Original address: 0002:08A6.
  */
 void
 filerr(char *who)
@@ -329,7 +324,6 @@ filerr(char *who)
 /*
  * Get the key lengths of the current file; return the longest, plus 1.
  * Also note the length of the first key segment.
- * Original address: 0002:08F3.
  */
 int
 longkey(void)
@@ -362,7 +356,6 @@ longkey(void)
 
 /*
  * Make sure that the general purpose buffer is big enough.
- * Original address: 0002:09B8.
  */
 void
 growbuf(int size)
@@ -380,7 +373,6 @@ growbuf(int size)
 
 /*
  * Allocate real-mode memory; make both its segment and a selector.
- * Original address: 0002:09FB.
  */
 void
 alcreal(int size,int *seg,char **sel)
@@ -400,7 +392,6 @@ alcreal(int size,int *seg,char **sel)
 
 /*
  * Issue a Btrieve command; return its status.
- * Original address: 0002:0A57.
  */
 int
 callbtv(
@@ -452,7 +443,6 @@ int rlen)                          /* length of the data                   */
 
 /*
  * Issue a real-mode interrupt.
- * Original address: 0002:0BB1.
  */
 void
 realint(int inum,REGS16 *regs)
