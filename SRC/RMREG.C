@@ -9,7 +9,9 @@
 
 #include "gcomm.h"
 #include "majorbbs.h"
+#ifndef GCWINNT
 #include "plstuff.h"
+#endif
 
 #include "rmreg.h"
 
@@ -36,6 +38,7 @@
 #define DOSINT   0x21
 #define BTRVID   24950             /* interface id for Btrieve calls       */
 
+#ifndef GCWINNT
 struct filspc {                    /* Btrieve STAT: file specification     */
      int reclen;
      int pagsiz;
@@ -80,10 +83,12 @@ struct btvdat {                    /* Btrieve parameter block, INT 7Bh     */
      int statptseg;
      int magic;
 };
+#endif
 
 struct reginfo *reginfo;           /* result, for the module               */
 static char *demorec;              /* test-drive record                    */
 static int demolen;                /* length of its key                    */
+#ifndef GCWINNT
 static char *ownptr;               /* real-mode buffer for the owner name  */
 static struct btvblk *bb;          /* file being opened                    */
 static char *gpbptr;               /* general purpose buffer               */
@@ -94,6 +99,7 @@ static int lastlen;                /* length of the last record read       */
 static struct btvdat *btvdatptr;   /* Btrieve parameter block              */
 static int btvdatseg;              /*   real-mode segment                  */
 int oldimsk;                       /* interrupt mask before DosBlockIntr() */
+#endif
 static char *regstg;               /* activation code, as configured       */
 static int limit;                  /* length of the test drive, in days    */
 static int expired;                /* test drive over?                     */
@@ -103,10 +109,16 @@ static long curday;                /* today, as cofdat()                   */
 static char regcode[CODSIZ];       /* activation code, copied              */
 static char actcode[CODSIZ];       /* activation code of this system       */
 
+#ifndef GCWINNT
 int ownseg=0;                      /* real-mode segment of ownptr          */
 static int opnmode=PRIMBV;         /* Btrieve file-open mode               */
+#endif
 static char *owner="00000000\0";   /* owner name of the data file          */
 
+#ifdef GCWINNT
+unsigned long cntrbtv(void);
+int chkcode(int mixed,char *prodno);
+#else
 int setown(void);
 int chkcode(int mixed,char *prodno);
 struct btvblk *opnfil(char *filnam,int maxlen);
@@ -116,6 +128,7 @@ void growbuf(int size);
 void alcreal(int size,int *seg,char **sel);
 int callbtv(int funcno,int datbufseg,int keyseg,int keyno,int rlen);
 void realint(int inum,REGS16 *regs);
+#endif
 
 /*
  * Open the module's data file and find out the activation status.
@@ -153,10 +166,20 @@ int mixed)                         /* mix the product number into the code?*/
      limit=atoi(limstg);
      chkcode(mixed,prodno);
      strcpy(owner,actcode);
+#ifdef GCWINNT
+     regbb=dfaOpen(filnam,reclen,actcode);
+     demolen=regbb->keylns[0];
+     if (demolen <= 0) {
+          demolen=UIDSIZ;
+     }
+     setbtv(regbb);
+     setmem(owner,CODSIZ,0);
+#else
      regbb=opnfil(filnam,reclen);
      setbtv(regbb);
      callbtv(BOWNER,setown(),setown(),opnmode,strlen(actcode));
      setmem(owner,CODSIZ,0);
+#endif
      demorec=malloc(reclen);
      setmem(reginfo->key,UIDSIZ,0);
      memcpy(reginfo->key,demokey,UIDSIZ-1);
@@ -225,6 +248,7 @@ int mixed)                         /* mix the product number into the code?*/
      return(regbb);
 }
 
+#ifndef GCWINNT
 /*
  * Copy the owner name to real-mode memory; return its segment.
  */
@@ -237,6 +261,7 @@ setown(void)
      strcpy(ownptr,owner);
      return(ownseg);
 }
+#endif
 
 /*
  * Compute this system's activation code, from the registration number of
@@ -279,6 +304,7 @@ char *prodno)                      /* product number, as text              */
      }
 }
 
+#ifndef GCWINNT
 /*
  * Open a Btrieve file: opnbtv() of PLBTVSTF.C, without its setbtv().
  */
@@ -457,4 +483,5 @@ realint(int inum,REGS16 *regs)
  */
 #ifdef SDKIRQ
 #include "sdkirq.c"
+#endif
 #endif

@@ -10,11 +10,11 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **DLL / Binary ID(s)** | `SPERM.DLL` |
 | **Version(s)** | 1.1 |
 | **DOS Platform** | Yes (BC++ 3.1 NE16) |
-| **NT Platform** | No |
+| **NT Platform** | Yes (BC++ 5.0 PE32, `nt/`) |
 | **DOS Byte-Exact** | Whole-DLL Exact (with `--sdk-irq`; 102B reloc diff without) |
-| **NT Byte-Exact** | N/A |
+| **NT Byte-Exact** | Source Port (no original NT binary existed) |
 | **Humanization** | Full |
-| **Source Unification** | Single-platform clean repository |
+| **Source Unification** | Unified DOS + NT single-source tree (`#ifdef GCWINNT`) |
 | **Support Utilities** | None |
 
 ## Follow-Up Sweep Notes

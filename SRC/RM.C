@@ -10,7 +10,9 @@
 
 #include "gcomm.h"
 #include "majorbbs.h"
+#ifndef GCWINNT
 #include "plstuff.h"
+#endif
 
 #include "spermmsg.h"              /* message numbers, from SPERMMSG.MSG   */
 #include "rmreg.h"
@@ -22,7 +24,11 @@
 
 #define RECSIZ   400               /* SPERM.DAT record length              */
 #define FMTSIZ   80                /* size of a rumor's introduction       */
+#ifdef GCWINNT
+#define TXTSIZ   (RECSIZ-1-2*UIDSIZ-2*sizeof(short)-FMTSIZ)
+#else
 #define TXTSIZ   (RECSIZ-1-2*UIDSIZ-2*sizeof(int)-FMTSIZ)  /* and its text */
+#endif
 #define MAXMSG   500               /* messages searched for LASTMSG        */
 #define LASTMSG  "Last Rumor"      /* text of the message after the rumors */
 #define DAYLIM   365               /* most days that rumors can be kept    */
@@ -43,7 +49,11 @@
 #define RUMSTEP  5                 /*   messages per rumor                 */
 
 #define CRSTS    3                 /* injected status: a line was entered  */
+#ifdef GCWINNT
+#define TLCTALK  -2                /* galtele.dll talking substate         */
+#else
 #define TLCTALK  1                 /* teleconference substate: talking     */
+#endif
 
                                    /* substates (usrptr->substt)           */
 #define SSENTRY  0                 /*   show the menu                      */
@@ -58,15 +68,30 @@
 #define SSALLLS  61                /*   listing all rumors                 */
 #define SSUSRLS  62                /*   listing a user's rumors            */
 
+#ifdef GCWINNT
+#pragma pack(push, 1)
+#endif
 struct rumor {                     /* SPERM.DAT record; also the search    */
      char userid[UIDSIZ];          /* +0x00 who said it                    */
      char command[UIDSIZ];         /* +0x1E command used                   */
+#ifdef GCWINNT
+     short date;                   /* +0x3C cofdat() date, or days back    */
+     short time;                   /* +0x3E packed time                    */
+#else
      int date;                     /* +0x3C cofdat() date, or days back    */
      int time;                     /* +0x3E packed time                    */
+#endif
      char intro[FMTSIZ];           /* +0x40 introduction                   */
      char text[TXTSIZ];            /* +0x90 what was said                  */
 };
+#ifdef GCWINNT
+#pragma pack(pop)
+typedef char rm_rumor_size_check[(sizeof(struct rumor) == 399) ? 1 : -1];
+#endif
 
+#ifdef GCWINNT
+int nt_tlc_same_channel(int u1,int u2);
+#else
 struct tlc {                       /* start of the teleconference's struct */
      int flags;                    /* +0x00 user flags                     */
      int paged;                    /* +0x02 intervals since last paged     */
@@ -76,9 +101,12 @@ struct tlc {                       /* start of the teleconference's struct */
 };
 
 extern struct tlc *tlclst;         /* from GALETL.DLL                      */
+#endif
 
 #define rumrec   ((struct rumor *)rumbb->data)
+#ifndef GCWINNT
 #define tlcoff(unum) ((struct tlc *)ptrtile(tlclst,unum))
+#endif
 #define daysago  (cofdat(today())-rumoff(usrnum)->date)
 
 void EXPORT init__rm(void);
@@ -107,7 +135,11 @@ struct module rumormill={          /* module interface block               */
      rumfin                        /*    finish-up (sys shutdown) routine  */
 };
 
+#ifdef GCWINNT
+MSGFILE *rummb;                    /* message file block                   */
+#else
 FILE *rummb;                       /* message file block                   */
+#endif
 BTVFILE *rumbb;                    /* SPERM.DAT file block                 */
 int rumstn;                        /* our module number                    */
 int maxdays;                       /* days to keep a rumor (MAXDAYS)       */
@@ -131,9 +163,13 @@ init__rm(void)
      rummb=opnmsg("spermmsg.mcv");
      stzcpy(rumormill.descrp,gmdnam("sperm.MDF"),MNMSIZ);
      rumstn=register_module(&rumormill);
+#ifdef GCWINNT
+     rumusr=(struct rumor *)alcmem(nterms*sizeof(struct rumor));
+#else
      rumsel=pltile((long)nterms*sizeof(struct rumor),0,sizeof(struct rumor),
                    sizeof(struct rumor));
      rumusr=MK_FP(rumsel,0);
+#endif
      recbuf=alcmem(RECSIZ);
      for (i=0 ; i < nterms ; i++) {
           setmem(rumoff(i),sizeof(struct rumor),0);
@@ -499,12 +535,21 @@ rumglo(void)
                if (margc == 1) {
                     prfmsg(cmd+RUMOBAD,usaptr->userid);
                     for (othusn=0 ; othusn < nterms ; othusn++) {
+#ifdef GCWINNT
+                         othusp=usroff(othusn);
+                         if (othusp->state == tlcstn
+                          && othusn != usrnum && othusp->substt == TLCTALK
+                          && nt_tlc_same_channel(usrnum,othusn)) {
+                              injoth();
+                         }
+#else
                          othusp=&user[othusn];
                          if (othusp->state == tlcstn
                           && tlcoff(othusn)->channel == tlcoff(usrnum)->channel
                           && othusn != usrnum && othusp->substt == TLCTALK) {
                               injoth();
                          }
+#endif
                     }
                     clrprf();
                     prfmsg(cmd+RUMBAD);
@@ -523,12 +568,21 @@ rumglo(void)
                     prf("\r");
                     outprf(usrnum);
                     for (othusn=0 ; othusn < nterms ; othusn++) {
+#ifdef GCWINNT
+                         othusp=usroff(othusn);
+                         if (othusp->state == tlcstn
+                          && othusn != usrnum && othusp->substt == TLCTALK
+                          && nt_tlc_same_channel(usrnum,othusn)) {
+                              injoth();
+                         }
+#else
                          othusp=&user[othusn];
                          if (othusp->state == tlcstn
                           && tlcoff(othusn)->channel == tlcoff(usrnum)->channel
                           && othusn != usrnum && othusp->substt == TLCTALK) {
                               injoth();
                          }
+#endif
                     }
                     stzcpy(rumoff(usrnum)->userid,usaptr->userid,UIDSIZ);
                     rumoff(usrnum)->date=cofdat(today());
@@ -558,7 +612,11 @@ rumglo(void)
 struct rumor *
 rumoff(int unum)
 {
+#ifdef GCWINNT
+     return(&rumusr[unum]);
+#else
      return(MK_FP(rumsel+unum*SELSTP,0));
+#endif
 }
 
 /*
